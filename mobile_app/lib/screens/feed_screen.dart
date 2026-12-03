@@ -16,6 +16,34 @@ class FeedScreen extends StatefulWidget {
 class _FeedScreenState extends State<FeedScreen> {
   String _selectedCategory = 'All';
 
+  static String _categoryLabel(String cat, String lang) {
+    const urMap = {
+      'All': 'سب',
+      'World': 'دنیا',
+      'Politics': 'سیاست',
+      'Economy': 'معیشت',
+      'Tech': 'ٹیکنالوجی',
+      'Cricket': 'کرکٹ',
+      'Climate': 'ماحولیات',
+      'Health': 'صحت',
+      'Culture': 'ثقافت',
+    };
+    const sdMap = {
+      'All': 'سڀ',
+      'World': 'دنيا',
+      'Politics': 'سياست',
+      'Economy': 'معيشت',
+      'Tech': 'ٽيڪنالاجي',
+      'Cricket': 'ڪرڪيٽ',
+      'Climate': 'موسميات',
+      'Health': 'صحت',
+      'Culture': 'ثقافت',
+    };
+    if (lang == 'ur') return urMap[cat] ?? cat;
+    if (lang == 'sd') return sdMap[cat] ?? cat;
+    return cat;
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
@@ -44,7 +72,10 @@ class _FeedScreenState extends State<FeedScreen> {
                 final cat = categories[index];
                 final selected = cat == _selectedCategory;
                 return ChoiceChip(
-                  label: Text(cat),
+                  label: Text(
+                    _categoryLabel(cat, lang),
+                    style: TextStyle(fontFamily: AppStrings.fontFamilyFor(lang)),
+                  ),
                   selected: selected,
                   onSelected: (_) => setState(() => _selectedCategory = cat),
                 );
