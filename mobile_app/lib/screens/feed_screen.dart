@@ -6,16 +6,51 @@ import '../providers/app_state.dart';
 import '../widgets/article_card.dart';
 import 'reader_screen.dart';
 
-class FeedScreen extends StatelessWidget {
+class FeedScreen extends StatefulWidget {
   const FeedScreen({super.key});
+
+  @override
+  State<FeedScreen> createState() => _FeedScreenState();
+}
+
+class _FeedScreenState extends State<FeedScreen> {
+  String _selectedCategory = 'All';
 
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final lang = state.language;
+    final categories = <String>{
+      'All',
+      ...state.articles.map((a) => a.category).where((c) => c.isNotEmpty),
+    }.toList();
+    final filtered = _selectedCategory == 'All'
+        ? state.articles
+        : state.articles
+            .where((a) => a.category == _selectedCategory)
+            .toList();
 
     return Column(
       children: [
+        if (categories.length > 1)
+          SizedBox(
+            height: 48,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              itemCount: categories.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              itemBuilder: (context, index) {
+                final cat = categories[index];
+                final selected = cat == _selectedCategory;
+                return ChoiceChip(
+                  label: Text(cat),
+                  selected: selected,
+                  onSelected: (_) => setState(() => _selectedCategory = cat),
+                );
+              },
+            ),
+          ),
         if (state.isOffline)
           Container(
             width: double.infinity,
@@ -49,9 +84,9 @@ class FeedScreen extends StatelessWidget {
                     ],
                   )
                 : ListView.builder(
-                    itemCount: state.articles.length,
+                    itemCount: filtered.length,
                     itemBuilder: (context, index) {
-                      final article = state.articles[index];
+                      final article = filtered[index];
                       return ArticleCard(
                         article: article,
                         language: lang,
