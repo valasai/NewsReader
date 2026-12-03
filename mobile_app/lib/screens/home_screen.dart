@@ -36,14 +36,28 @@ class _HomeScreenState extends State<HomeScreen> {
           style: TextStyle(fontFamily: fontFamily),
         ),
         actions: [
-          TextButton(
-            onPressed: state.toggleLanguage,
-            child: Text(
-              lang == 'ur' ? 'سنڌي' : 'اردو',
-              style: TextStyle(
-                fontFamily: lang == 'ur' ? 'MBBhittai' : 'JameelNoori',
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
+          PopupMenuButton<String>(
+            onSelected: state.setLanguage,
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: 'sd', child: Text('سنڌي')),
+              PopupMenuItem(value: 'ur', child: Text('اردو')),
+              PopupMenuItem(value: 'en', child: Text('English')),
+            ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Center(
+                child: Text(
+                  lang == 'sd'
+                      ? 'سنڌي'
+                      : lang == 'en'
+                          ? 'English'
+                          : 'اردو',
+                  style: TextStyle(
+                    fontFamily: fontFamily,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ),
           ),

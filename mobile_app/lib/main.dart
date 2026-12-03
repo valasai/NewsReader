@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'l10n/app_strings.dart';
 import 'providers/app_state.dart';
-import 'screens/home_screen.dart';
+import 'screens/language_screen.dart';
 import 'services/storage_service.dart';
 
 Future<void> main() async {
@@ -31,12 +32,15 @@ class NewsReaderApp extends StatelessWidget {
           useMaterial3: true,
         ),
         builder: (context, child) {
+          final lang = context.watch<AppState>().language;
           return Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: AppStrings.isRtl(lang)
+                ? TextDirection.rtl
+                : TextDirection.ltr,
             child: child ?? const SizedBox.shrink(),
           );
         },
-        home: const HomeScreen(),
+        home: const LanguageScreen(),
       ),
     );
   }

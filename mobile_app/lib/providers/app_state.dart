@@ -64,10 +64,16 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  Future<void> toggleLanguage() async {
-    _language = _language == 'ur' ? 'sd' : 'ur';
+  Future<void> setLanguage(String lang) async {
+    _language = lang;
     await _storageService.setLanguage(_language);
     notifyListeners();
+  }
+
+  Future<void> toggleLanguage() async {
+    const order = ['ur', 'sd', 'en'];
+    final nextIndex = (order.indexOf(_language) + 1) % order.length;
+    await setLanguage(order[nextIndex]);
   }
 
   Future<void> setFontSize(double size) async {

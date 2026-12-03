@@ -10,6 +10,9 @@ class Article {
   final String titleSd;
   final String summarySd;
   final String bodySd;
+  final String titleEn;
+  final String summaryEn;
+  final String bodyEn;
 
   const Article({
     required this.id,
@@ -23,6 +26,9 @@ class Article {
     required this.titleSd,
     required this.summarySd,
     required this.bodySd,
+    this.titleEn = '',
+    this.summaryEn = '',
+    this.bodyEn = '',
   });
 
   factory Article.fromJson(Map<String, dynamic> json) {
@@ -38,6 +44,9 @@ class Article {
       titleSd: json['title_sd'] as String,
       summarySd: json['summary_sd'] as String,
       bodySd: json['body_sd'] as String,
+      titleEn: (json['title_en'] as String?) ?? '',
+      summaryEn: (json['summary_en'] as String?) ?? '',
+      bodyEn: (json['body_en'] as String?) ?? '',
     );
   }
 
@@ -54,10 +63,27 @@ class Article {
       'title_sd': titleSd,
       'summary_sd': summarySd,
       'body_sd': bodySd,
+      'title_en': titleEn,
+      'summary_en': summaryEn,
+      'body_en': bodyEn,
     };
   }
 
-  String titleFor(String lang) => lang == 'sd' ? titleSd : titleUr;
-  String summaryFor(String lang) => lang == 'sd' ? summarySd : summaryUr;
-  String bodyFor(String lang) => lang == 'sd' ? bodySd : bodyUr;
+  String titleFor(String lang) {
+    if (lang == 'sd') return titleSd;
+    if (lang == 'en' && titleEn.isNotEmpty) return titleEn;
+    return titleUr;
+  }
+
+  String summaryFor(String lang) {
+    if (lang == 'sd') return summarySd;
+    if (lang == 'en' && summaryEn.isNotEmpty) return summaryEn;
+    return summaryUr;
+  }
+
+  String bodyFor(String lang) {
+    if (lang == 'sd') return bodySd;
+    if (lang == 'en' && bodyEn.isNotEmpty) return bodyEn;
+    return bodyUr;
+  }
 }

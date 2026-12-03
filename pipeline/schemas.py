@@ -31,6 +31,9 @@ class Article(BaseModel):
     title_sd: str = Field(..., min_length=1, max_length=80)
     summary_sd: str = Field(..., min_length=1)
     body_sd: str = Field(..., min_length=1)
+    title_en: str = Field(default="")
+    summary_en: str = Field(default="")
+    body_en: str = Field(default="")
 
     @field_validator("summary_ur", "summary_sd")
     @classmethod
@@ -61,6 +64,9 @@ class GeminiStory(BaseModel):
     title_sd: str = Field(..., min_length=1, max_length=80)
     summary_sd: str = Field(..., min_length=1)
     body_sd: str = Field(..., min_length=1)
+    title_en: str = Field(default="")
+    summary_en: str = Field(default="")
+    body_en: str = Field(default="")
 
 
 class DigestResponse(BaseModel):
